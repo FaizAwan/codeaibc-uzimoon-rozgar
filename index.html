@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Rozgar — No fees, only real jobs. Jobs across Pakistan with no registration fees, a fraud alert guide and CV tips.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='11' fill='%2314532d'/%3E%3Crect x='11' y='19' width='26' height='16' rx='3' fill='none' stroke='%23f6f0dd' stroke-width='3'/%3E%3Cpath d='M18 19v-3a6 6 0 0 1 12 0v3' fill='none' stroke='%23f6f0dd' stroke-width='3'/%3E%3Cpath d='M11 27h26' stroke='%23f6f0dd' stroke-width='3'/%3E%3Ccircle cx='24' cy='27' r='3' fill='%23e85d04'/%3E%3C/svg%3E">
+<title>Rozgar — No fees, only real jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: editorial · tone: utilitarian notice-board · signature: orange "No Fees" stamp on every job
+   Colour theme: warm cream paper (#f6f0dd) + deep Pakistan green (#14532d / #0c3a20) + stamp orange (#e85d04), dark green ink text. */
+:root{
+  --paper:#f6f0dd; --paper2:#efe4c8; --card:#fffdf4; --ink:#17352a; --ink2:#43584e;
+  --green:#14532d; --green-deep:#0c3a20; --green-soft:#dcead2; --orange:#e85d04; --orange-dark:#c24e02;
+  --line:#17352a; --muted-line:#d8cda9; --warn-bg:#0c3a20; --warn-ink:#f6f0dd;
+  --font-head:"Bricolage Grotesque",system-ui,sans-serif; --font-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --font-urdu:"Noto Naskh Arabic","Atkinson Hyperlegible",serif;
+  --r:14px; --wrap:1180px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:var(--font-head);line-height:1.02;margin:0;overflow-wrap:break-word;min-width:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+/* Urdu mode: proper Urdu script, RTL */
+html[dir="rtl"] body{font-family:var(--font-urdu);font-size:18px;line-height:1.9}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .logo,
+html[dir="rtl"] .cat .name,html[dir="rtl"] .salary .amt,html[dir="rtl"] .stat b,
+html[dir="rtl"] .stamp strong,html[dir="rtl"] footer .flogo,html[dir="rtl"] .cv-step .n{font-family:var(--font-urdu);letter-spacing:0;line-height:1.5}
+html[dir="rtl"] .hero h1{line-height:1.35}
+html[dir="rtl"] .logo small,html[dir="rtl"] .cat .name small{font-family:var(--font-urdu)}
+html[dir="rtl"] .cat{text-align:right}
+html[dir="rtl"] .salary{text-align:left}
+html[dir="rtl"] .navlinks{margin-left:0;margin-right:auto}
+html[dir="rtl"] .cv-step{border-right:0;border-left:1.5px solid var(--muted-line)}
+html[dir="rtl"] .cv-step:last-child{border-left:0}
+html[dir="rtl"] .do{transform:rotate(-1deg)}
+html[dir="rtl"] .modal h3{padding-right:0;padding-left:48px}
+html[dir="rtl"] .modal .close{right:auto;left:14px}
+html[dir="rtl"] .do ol,html[dir="rtl"] .modal ul{padding-left:0;padding-right:22px}
+html[dir="rtl"] input[type="number"],html[dir="rtl"] input[type="search"]{text-align:right}
+/* top strip */
+.strip{background:var(--green-deep);color:var(--paper);font-size:14px}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.strip b{color:#ffb703}
+nav{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-family:var(--font-head);font-weight:800;font-size:30px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .mark{width:44px;height:44px;flex:0 0 auto;transform:rotate(-4deg)}
+.logo .mark svg,footer .flogo .mark svg{display:block;width:100%;height:100%}
+.logo small{display:block;font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--ink2);letter-spacing:0}
+.navlinks{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:700;font-size:15.5px;min-height:44px;display:inline-flex;align-items:center}
+.navlinks a:hover{background:var(--paper2)}
+/* language toggle */
+.lang{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);flex:0 0 auto}
+.lang button{border:0;background:transparent;padding:8px 16px;min-height:44px;font-weight:700;font-size:15px;line-height:1.4}
+.lang button[aria-pressed="true"]{background:var(--green);color:var(--paper)}
+.lang button.urdu-btn{font-family:var(--font-urdu);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 20px;font-weight:700;text-decoration:none;min-height:48px;box-shadow:3px 3px 0 var(--line);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.green{background:var(--green);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.btn.small{padding:9px 14px;min-height:44px;font-size:15px}
+/* hero */
+.hero{padding:52px 0 44px;border-bottom:2px solid var(--line);background:
+  radial-gradient(circle at 88% 12%, var(--green-soft) 0 120px, transparent 121px),
+  radial-gradient(circle at 4% 92%, var(--paper2) 0 90px, transparent 91px),var(--paper)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(44px,7.2vw,84px);font-weight:800;letter-spacing:-.025em}
+.hero h1 .hl{color:var(--green);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:7px;text-underline-offset:8px}
+.hero p.lead{font-size:20px;max-width:34em;color:var(--ink2);margin:20px 0 0}
+.hero p.lead b{color:var(--ink)}
+.hero p.brandline{margin:16px 0 0;font-weight:700;color:var(--orange-dark);font-size:16.5px}
+.stamp{justify-self:center;width:min(300px,80vw);height:min(300px,80vw);align-self:center;border:4px solid var(--orange);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);color:var(--orange-dark);padding:24px;background:color-mix(in srgb,var(--card) 55%,transparent)}
+.stamp .inner{border:2px dashed var(--orange);border-radius:50%;width:100%;height:100%;display:grid;place-content:center;gap:2px;padding:18px}
+.stamp strong{font-family:var(--font-head);font-size:34px;line-height:1.05;text-transform:uppercase}
+html[dir="rtl"] .stamp strong{text-transform:none;font-size:32px}
+.stamp span{font-size:15px;font-weight:700}
+.search{margin-top:34px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);box-shadow:6px 6px 0 var(--green);padding:14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) auto;gap:12px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1.5px solid var(--muted-line);border-radius:9px;background:#fff;min-height:48px;transition:border-color .15s ease,box-shadow .15s ease}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft);outline:none}
+.search:focus-within{box-shadow:6px 6px 0 var(--orange)}
+.field textarea{min-height:96px;resize:vertical}
+.search .btn{align-self:end}
+.quick{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700}
+.chip:hover{background:var(--green-soft)}
+/* sections */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-size:clamp(32px,4.5vw,50px);font-weight:800;letter-spacing:-.02em}
+.sec-head h2::after{content:"";display:block;width:68px;height:6px;border-radius:3px;background:var(--orange);margin-top:12px}
+.sec-head p{margin:8px 0 0;color:var(--ink2);max-width:38em}
+/* categories as index */
+.cats{border-top:2px solid var(--line)}
+.cat{width:100%;display:grid;grid-template-columns:52px 44px minmax(0,1fr) auto auto;align-items:center;gap:14px;text-align:left;background:none;border:0;border-bottom:1.5px solid var(--muted-line);padding:16px 8px;min-height:64px}
+.cat{transition:background .15s ease}
+.cat:hover{background:var(--card)}
+.cat:hover .arr{transform:translateX(4px)}
+html[dir="rtl"] .cat:hover .arr{transform:scaleX(-1) translateX(4px)}
+.cat .arr{transition:transform .15s ease}
+.cat .num{font-family:var(--font-head);font-weight:700;color:var(--orange-dark);font-size:18px}
+.cat .ic{width:42px;height:42px;border:1.5px solid var(--line);border-radius:10px;display:grid;place-items:center;background:var(--green-soft);color:var(--green-deep)}
+.cat .ic svg{width:23px;height:23px}
+.cat .name{font-family:var(--font-head);font-weight:700;font-size:21px}
+.cat .name small{display:block;font-family:var(--font-body);font-weight:400;font-size:14.5px;color:var(--ink2)}
+.cat .count{font-weight:700;color:var(--ink2);white-space:nowrap}
+.cat .arr{font-family:var(--font-head);font-weight:800;font-size:22px;color:var(--orange-dark)}
+html[dir="rtl"] .cat .arr{transform:scaleX(-1)}
+.cat[aria-pressed="true"]{background:var(--green-soft)}
+/* jobs */
+#jobs{background:var(--card);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end;background:var(--paper);border:1.5px solid var(--muted-line);border-radius:var(--r);padding:14px;margin-bottom:8px}
+.resultline{font-weight:700;margin:16px 2px}
+#jobList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:8px}
+.job{display:flex;flex-direction:column;gap:4px;padding:22px;background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--paper2);transition:transform .15s ease,box-shadow .15s ease}
+.job:hover{transform:translateY(-3px);box-shadow:7px 8px 0 var(--green-soft)}
+.job-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.job h3{font-size:25px;font-weight:700}
+.job .co{color:var(--ink2);margin-top:3px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:14px;font-weight:700;border:1.5px solid var(--muted-line);border-radius:999px;padding:4px 11px;background:var(--paper)}
+.tag.fee{border-color:var(--orange);color:var(--orange-dark);background:#fff3e8;transform:rotate(-1.5deg)}
+.tag.fresh{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.contact{margin-top:11px;font-weight:700;font-size:15.5px}
+.contact a{color:var(--green);text-decoration:none;border-bottom:2px solid var(--green-soft)}
+.contact a:hover{border-bottom-color:var(--green)}
+.updated-line{font-weight:700;color:var(--green);margin:10px 0 0}
+.salary{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:1.5px dashed var(--muted-line)}
+.salary .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.salary .actions .btn{margin-top:0}
+.notice.error{background:#ffe8d6;border-color:var(--orange)}
+.salary .amt{font-family:var(--font-head);font-weight:800;font-size:24px;color:var(--green);overflow-wrap:break-word;max-width:260px}
+.salary .amt.long{font-size:19px;line-height:1.25}
+.salary .amt.ask{font-size:20px;color:var(--orange-dark)}
+.salary .per{font-size:14px;color:var(--ink2)}
+.salary .btn{margin-top:0}
+.empty{padding:44px 20px;text-align:center;border:2px dashed var(--muted-line);border-radius:var(--r);margin:20px 0}
+.empty h3{font-size:26px;margin-bottom:8px}
+/* fraud */
+.fraud{background:var(--warn-bg);color:var(--warn-ink)}
+.fraud h2{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:16em}
+.fraud h2 .hl{color:#ffb703}
+.fraud .sub{font-size:19px;max-width:42em;opacity:.92}
+.fraud-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;margin-top:34px}
+.signs{list-style:none;margin:0;padding:0}
+.signs li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--warn-ink) 28%,transparent)}
+.signs .x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--font-head)}
+.signs b{display:block;font-size:18px}
+.signs span{opacity:.88}
+.do{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:26px;align-self:start;transform:rotate(1deg)}
+.do h3{font-size:26px;margin-bottom:12px}
+.do ol{margin:0;padding-left:22px;display:grid;gap:10px}
+/* cv */
+.cv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cv-step{padding:26px;border-right:1.5px solid var(--muted-line)}
+.cv-step:last-child{border-right:0}
+.cv-step .n{font-family:var(--font-head);font-weight:800;font-size:52px;color:var(--orange);line-height:1}
+.cv-step h3{font-size:22px;margin:14px 0 8px}
+.cv-step p{margin:0;color:var(--ink2)}
+/* forms / admin */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:6px 6px 0 var(--paper2)}
+.panel h3{font-size:26px;margin-bottom:6px}
+.panel .hint{color:var(--ink2);margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.notice{display:none;margin-top:16px;background:var(--green-soft);border:1.5px solid var(--green);border-radius:10px;padding:13px 15px;font-weight:700}
+.notice.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--paper);border:1.5px solid var(--muted-line);border-radius:11px;padding:14px;text-align:center}
+.stat b{font-family:var(--font-head);font-size:30px;display:block;color:var(--green)}
+.stat span{font-size:13.5px;color:var(--ink2);font-weight:700}
+.admin-list{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto}
+.admin-list li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--muted-line)}
+.admin-list .t{font-weight:700}
+.admin-list .s{font-size:14px;color:var(--ink2)}
+.del{background:#fff;border:1.5px solid var(--orange);color:var(--orange-dark);border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px;flex:0 0 auto}
+footer{background:var(--green-deep);color:var(--paper);padding:48px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer .flogo{font-family:var(--font-head);font-weight:800;font-size:36px;display:flex;align-items:center;gap:12px}
+footer .flogo .mark{width:46px;height:46px;flex:0 0 auto;transform:rotate(-4deg)}
+footer p{opacity:.88;max-width:34em}
+footer a{font-weight:700}
+.foot-links{display:grid;gap:8px;align-content:start}
+.foot-links a{padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+/* modal */
+.overlay{display:none;position:fixed;inset:0;background:rgba(12,58,32,.62);z-index:60;padding:16px;overflow:auto}
+.overlay.open{display:grid;place-items:center}
+.modal{background:var(--card);border:2px solid var(--line);border-radius:18px;max-width:640px;width:100%;padding:30px;box-shadow:8px 8px 0 var(--orange);position:relative}
+.modal h3{font-size:32px;padding-right:48px}
+.modal .close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:20px;font-weight:800}
+.modal h4{font-family:var(--font-head);margin:22px 0 6px;font-size:19px}
+html[dir="rtl"] .modal h4{font-family:var(--font-urdu)}
+.modal ul{margin:0;padding-left:20px;color:var(--ink2)}
+.modal p{color:var(--ink2)}
+.modal .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+/* cities */
+#cities{padding-bottom:8px}
+.city-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.city-btn{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px 18px;box-shadow:4px 4px 0 var(--paper2);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;min-height:104px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.city-btn:hover{transform:translateY(-3px);box-shadow:6px 7px 0 var(--green-soft)}
+.city-btn .cname{font-family:var(--font-head);font-weight:800;font-size:22px;line-height:1.15}
+html[dir="rtl"] .city-btn .cname{font-family:var(--font-urdu)}
+.city-btn .ccount{font-weight:700;color:var(--orange-dark);background:#fff3e8;border:1.5px solid var(--orange);border-radius:999px;padding:2px 11px;font-size:14px}
+.city-btn[aria-pressed="true"]{background:var(--green);color:var(--paper);box-shadow:5px 5px 0 var(--orange)}
+.city-btn[aria-pressed="true"] .ccount{background:var(--paper);color:var(--green-deep);border-color:var(--paper)}
+/* saved / share / copy */
+.view-toggle{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper);margin-top:18px}
+.view-toggle button{border:0;background:transparent;padding:10px 18px;min-height:46px;font-weight:700;font-size:15.5px;display:inline-flex;align-items:center;gap:7px}
+.view-toggle button[aria-pressed="true"]{background:var(--green);color:var(--paper)}
+.view-toggle .cnt{background:var(--orange);color:#fff;border-radius:999px;padding:0 8px;font-size:13.5px;line-height:1.7}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--muted-line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14.5px;text-decoration:none;transition:background .15s ease,border-color .15s ease}
+.icon-btn:hover{background:var(--green-soft);border-color:var(--green)}
+.icon-btn svg{width:18px;height:18px;flex:0 0 auto}
+.save-btn svg path{fill:none}
+.save-btn[aria-pressed="true"]{background:#fff3e8;border-color:var(--orange);color:var(--orange-dark)}
+.save-btn[aria-pressed="true"] svg path{fill:var(--orange);stroke:var(--orange-dark)}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--green-deep);color:var(--paper);font-weight:700;padding:13px 22px;border-radius:999px;border:2px solid var(--paper);box-shadow:0 8px 24px rgba(12,58,32,.35);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:80;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* job alerts */
+#alerts{background:var(--paper2);border-bottom:2px solid var(--line)}
+.alerts-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.alerts-grid h2{font-size:clamp(32px,4.5vw,50px);font-weight:800;letter-spacing:-.02em}
+.alerts-grid h2::after{content:"";display:block;width:68px;height:6px;border-radius:3px;background:var(--orange);margin-top:12px}
+.alerts-grid .lead2{font-size:19px;color:var(--ink2);max-width:32em}
+.alerts-grid .lead2 b{color:var(--ink)}
+@media(max-width:900px){
+  .hero-grid,.fraud-grid,.two,.alerts-grid{grid-template-columns:minmax(0,1fr)}
+  #jobList{grid-template-columns:minmax(0,1fr)}
+  .city-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stamp{width:230px;height:230px}.stamp strong{font-size:27px}
+  .search{grid-template-columns:minmax(0,1fr)}
+  .filters{grid-template-columns:1fr 1fr}
+  .cv-grid{grid-template-columns:minmax(0,1fr)}
+  .cv-step{border-right:0;border-bottom:1.5px solid var(--muted-line)}
+  html[dir="rtl"] .cv-step{border-left:0}
+  .cv-step:last-child{border-bottom:0}
+  .cat{grid-template-columns:36px 42px minmax(0,1fr) auto}
+  .cat .count{display:none}
+}
+@media(max-width:560px){
+  body{font-size:16px} section{padding:42px 0} .hero{padding:36px 0}
+  .job{padding:18px}
+  .salary .actions{width:100%}
+  .salary .actions .btn{flex:1 1 auto}
+  .city-btn{min-height:92px;padding:16px 14px}
+  .city-btn .cname{font-size:19px}
+  .filters,.form-grid{grid-template-columns:minmax(0,1fr)}
+  .navlinks{display:none}
+  nav .btn{display:none}
+  .lang{margin-left:auto}
+  html[dir="rtl"] .lang{margin-left:0;margin-right:auto}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat b{font-size:24px}
+  .logo{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto} *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span data-i18n-html="strip"></span><span id="stripUpdated" style="font-weight:700"></span></div></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#14532d"/><rect x="11" y="19" width="26" height="16" rx="3" fill="none" stroke="#f6f0dd" stroke-width="3"/><path d="M18 19v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#f6f0dd" stroke-width="3"/><path d="M11 27h26" stroke="#f6f0dd" stroke-width="3"/><circle cx="24" cy="27" r="3" fill="#e85d04"/></svg></span><span>Rozgar<small data-i18n="tagline"></small></span></a>
+  <div class="navlinks">
+    <a href="#categories" data-i18n="navCats"></a><a href="#jobs" data-i18n="navJobs"></a><a href="#alerts" data-i18n="navAlerts"></a><a href="#fraud" data-i18n="navFraud"></a><a href="#cv" data-i18n="navCv"></a><a href="#employer" data-i18n="navPost"></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language / زبان">
+    <button type="button" id="langEn" aria-pressed="true">EN</button>
+    <button type="button" id="langUr" class="urdu-btn" aria-pressed="false">اردو</button>
+  </div>
+  <a class="btn small" href="#jobs" data-i18n="findJobs"></a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1 data-i18n-html="heroH1"></h1>
+      <p class="lead" data-i18n-html="heroLead"></p>
+      <p class="brandline" data-i18n="brandline"></p>
+    </div>
+    <div class="stamp" aria-hidden="true"><div class="inner"><span data-i18n="stampTop"></span><strong data-i18n="noFees"></strong><span data-i18n="stampBottom"></span></div></div>
+  </div>
+  <form class="search" id="searchForm">
+    <div class="field"><label for="q" data-i18n="searchLabel"></label><input id="q" type="search" data-i18n-ph="searchPh" autocomplete="off"></div>
+    <div class="field"><label for="qCity" data-i18n="city"></label><select id="qCity"><option value="" data-i18n="allCities"></option></select></div>
+    <button class="btn" type="submit" data-i18n="findJobs"></button>
+  </form>
+  <div class="quick"><span data-i18n="popular"></span>
+    <button class="chip" data-quick="Driver">Driver</button>
+    <button class="chip" data-quick="Sales">Sales</button>
+    <button class="chip" data-quick="Karachi">Karachi</button>
+    <button class="chip" data-quick="Teacher">Teacher</button>
+  </div>
+</div></header>
+
+<section id="categories"><div class="wrap">
+  <div class="sec-head"><div><h2 data-i18n="catsH2"></h2><p data-i18n="catsP"></p></div></div>
+  <div class="cats" id="catList"></div>
+</div></section>
+
+<section id="cities"><div class="wrap">
+  <div class="sec-head"><div><h2 data-i18n="citiesH2"></h2><p data-i18n="citiesP"></p></div></div>
+  <div class="city-grid" id="cityGrid"></div>
+</div></section>
+
+<section id="jobs"><div class="wrap">
+  <div class="sec-head"><div><h2 data-i18n="jobsH2"></h2><p data-i18n="jobsP"></p><p style="font-weight:700;color:var(--orange-dark)" data-i18n="demoNote"></p><p class="updated-line" id="updatedLine"></p></div></div>
+  <div class="filters">
+    <div class="field"><label for="fCity" data-i18n="city"></label><select id="fCity"><option value="" data-i18n="allCities"></option></select></div>
+    <div class="field"><label for="fCat" data-i18n="category"></label><select id="fCat"><option value="" data-i18n="allCats"></option></select></div>
+    <div class="field"><label for="fSalary" data-i18n="minSalary"></label><select id="fSalary">
+      <option value="0" data-i18n="anySalary"></option><option value="40000">Rs 40,000+</option><option value="60000">Rs 60,000+</option><option value="80000">Rs 80,000+</option><option value="100000">Rs 100,000+</option>
+    </select></div>
+    <div class="field"><label for="fType" data-i18n="type"></label><select id="fType"><option value="" data-i18n="bothTypes"></option><option value="Full-time" data-i18n="fullTime"></option><option value="Part-time" data-i18n="partTime"></option></select></div>
+    <button class="btn ghost small" id="resetBtn" type="button" data-i18n="clearFilters"></button>
+  </div>
+  <div class="view-toggle" role="group">
+    <button type="button" id="viewAll" aria-pressed="true"><span data-i18n="allJobs"></span></button>
+    <button type="button" id="viewSaved" aria-pressed="false"><span aria-hidden="true">♥</span><span data-i18n="savedJobs"></span><span class="cnt" id="savedCount">0</span></button>
+  </div>
+  <p class="resultline" id="resultLine" role="status"></p>
+  <div id="jobList"></div>
+  <div class="empty" id="emptyState" hidden>
+    <h3 id="emptyH"></h3>
+    <p id="emptyP"></p>
+    <button class="btn green" id="emptyReset" type="button" data-i18n="showAll"></button>
+  </div>
+</div></section>
+
+<section id="alerts"><div class="wrap"><div class="alerts-grid">
+  <div><h2 data-i18n="alertsH2"></h2><p class="lead2" data-i18n-html="alertsP"></p></div>
+  <div class="panel">
+    <form id="alertForm"><div class="form-grid">
+      <div class="field"><label for="aName" data-i18n="aName"></label><input id="aName" required data-i18n-ph="aNamePh" autocomplete="name"></div>
+      <div class="field"><label for="aPhone" data-i18n="aPhone"></label><input id="aPhone" type="tel" required placeholder="0300-1234567" dir="ltr" autocomplete="tel"></div>
+      <div class="field"><label for="aCity" data-i18n="city"></label><select id="aCity"><option value="" data-i18n="allCities"></option></select></div>
+      <div class="field"><label for="aCat" data-i18n="category"></label><select id="aCat"><option value="" data-i18n="allCats"></option></select></div>
+    </div>
+    <p style="margin:18px 0 0"><button class="btn green" type="submit" data-i18n="aBtn"></button></p>
+    <p class="hint" style="margin:12px 0 0" data-i18n="alertNote"></p>
+    <div class="notice" id="alertNotice" role="status"></div></form>
+  </div>
+</div></div></section>
+
+<section class="fraud" id="fraud"><div class="wrap">
+  <h2 data-i18n-html="fraudH2"></h2>
+  <p class="sub" data-i18n="fraudSub"></p>
+  <div class="fraud-grid">
+    <ul class="signs" id="signsList"></ul>
+    <div class="do">
+      <h3 data-i18n="doH"></h3>
+      <ol id="doList"></ol>
+    </div>
+  </div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+  <div class="sec-head"><div><h2 data-i18n="cvH2"></h2><p data-i18n="cvP"></p></div></div>
+  <div class="cv-grid" id="cvGrid"></div>
+</div></section>
+
+<section id="employer" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><h2 data-i18n="empH2"></h2><p data-i18n="empP"></p></div></div>
+  <div class="two">
+    <div class="panel">
+      <h3 data-i18n="postH"></h3><p class="hint" data-i18n="postHint"></p>
+      <form id="postForm"><div class="form-grid">
+        <div class="field"><label for="pTitle" data-i18n="fTitle"></label><input id="pTitle" required data-i18n-ph="fTitlePh"></div>
+        <div class="field"><label for="pCompany" data-i18n="fCompany"></label><input id="pCompany" required data-i18n-ph="fCompanyPh"></div>
+        <div class="field"><label for="pCity" data-i18n="fCity"></label><select id="pCity" required></select></div>
+        <div class="field"><label for="pCat" data-i18n="fCat"></label><select id="pCat" required></select></div>
+        <div class="field"><label for="pSalary" data-i18n="fSalary"></label><input id="pSalary" type="number" min="10000" step="1000" required placeholder="50000"></div>
+        <div class="field"><label for="pType" data-i18n="type"></label><select id="pType"><option value="Full-time" data-i18n="fullTime"></option><option value="Part-time" data-i18n="partTime"></option></select></div>
+        <div class="field full"><label for="pPhone" data-i18n="fPhone"></label><input id="pPhone" type="tel" required placeholder="0300-1234567" dir="ltr" autocomplete="tel"></div>
+        <div class="field full"><label for="pDesc" data-i18n="fDesc"></label><textarea id="pDesc" data-i18n-ph="fDescPh"></textarea></div>
+      </div>
+      <p style="margin:18px 0 0"><button class="btn" type="submit" data-i18n="postBtn"></button></p>
+      <div class="notice" id="postNotice" role="status"></div></form>
+    </div>
+    <div class="panel" id="admin">
+      <h3 data-i18n="adminH"></h3>
+      <p class="hint" data-i18n="adminHint"></p>
+      <div class="stats">
+        <div class="stat"><b id="stJobs">0</b><span data-i18n="stJobs"></span></div>
+        <div class="stat"><b id="stApps">0</b><span data-i18n="stApps"></span></div>
+        <div class="stat"><b id="stCities">0</b><span data-i18n="stCities"></span></div>
+      </div>
+      <ul class="admin-list" id="adminList"></ul>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="flogo"><span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#f6f0dd"/><rect x="11" y="19" width="26" height="16" rx="3" fill="none" stroke="#14532d" stroke-width="3"/><path d="M18 19v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#14532d" stroke-width="3"/><path d="M11 27h26" stroke="#14532d" stroke-width="3"/><circle cx="24" cy="27" r="3" fill="#e85d04"/></svg></span>Rozgar</div><p data-i18n="footP"></p>
+  <p><span data-i18n="whatsapp"></span>: <a href="https://wa.me/923092089582" dir="ltr">0309-2089582</a></p></div>
+  <div class="foot-links">
+    <a href="#jobs" data-i18n="footJobs"></a><a href="#alerts" data-i18n="navAlerts"></a><a href="#fraud" data-i18n="footFraud"></a><a href="#cv" data-i18n="navCv"></a><a href="#employer" data-i18n="navPost"></a><a href="#admin" data-i18n="footAdmin"></a>
+  </div>
+</div></footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button class="close" id="mClose" aria-label="Close">✕</button>
+    <span class="tag fee" data-i18n="noFees"></span>
+    <h3 id="mTitle" style="margin-top:12px"></h3>
+    <p id="mCo" style="margin:4px 0 0;font-weight:700"></p>
+    <div class="meta" id="mMeta"></div>
+    <p class="contact" id="mContact"></p>
+    <h4 data-i18n="mAbout"></h4><p id="mDesc"></p>
+    <h4 data-i18n="mReq"></h4><ul id="mReq"></ul>
+    <div class="actions">
+      <a class="btn green" id="mApply" href="#" target="_blank" rel="noopener" data-i18n="applyWa"></a>
+      <button type="button" class="icon-btn save-btn" id="mSave" aria-pressed="false"></button>
+      <a class="icon-btn" id="mShare" href="#" target="_blank" rel="noopener"></a>
+      <button type="button" class="icon-btn" id="mCopy"></button>
+      <button class="btn ghost" id="mBack" type="button" data-i18n="backJobs"></button>
+    </div>
+    <p style="font-size:14.5px" data-i18n="mNote"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+var LANG="en";
+var T={
+en:{
+ strip:"<b>Remember:</b> a real job never asks you for fees.",whatsapp:"WhatsApp",
+ tagline:"No fees, only real jobs",navCats:"Categories",navJobs:"Jobs",navFraud:"Fraud Alert",navCv:"CV Guide",navPost:"Post a Job",findJobs:"Find Jobs",
+ heroH1:'No fees.<br><span class="hl">Only real jobs.</span>',
+ heroLead:"Jobs from all over Pakistan in one place — <b>no registration fees, no training fees, no security deposit.</b> Type the work you want, pick your city, and apply directly on WhatsApp.",
+ brandline:"Bina fees, sirf asal nokri — No fees, only real jobs",
+ stampTop:"On every job",noFees:"No Fees",stampBottom:"The Rozgar rule",
+ searchLabel:"What work are you looking for?",searchPh:"e.g. driver, sales, teacher, cook…",city:"City",allCities:"All cities",
+ popular:"Most searched:",
+ catsH2:"Pick a type of work",catsP:"Tap a category and only those jobs will show below. Tap it again to see all jobs.",
+ jobsH2:"Latest jobs",jobsP:"Every job clearly shows the salary, city and company. You never pay anything to apply.",
+ demoNote:"Jobs collected from public ads (Facebook, Instagram, newspapers, job sites) on 17 Dec 2026. Always confirm on call, and never pay any fee.",
+ updatedToday:"Jobs collected 17 Dec 2026",
+ listingsUpdated:function(d){return "✓ 34 real jobs collected "+d+" — newest first. Confirm on call before visiting."},
+ employerWa:"Employer WhatsApp",employerPhone:"Employer phone",salaryAsk:"Ask on call",lastDate:"Last date to apply",sourcePost:"Original post",collectedNote:"Collected from a public ad on 17 Dec 2026. Confirm duties, timings and salary with the employer before visiting.",
+ fresh:function(n){return n===0?"● Posted today":n===1?"● Posted yesterday":"● Posted "+n+" days ago"},
+ category:"Category",allCats:"All categories",minSalary:"Minimum salary",anySalary:"Any salary",type:"Type",
+ bothTypes:"Full-time / Part-time",fullTime:"Full-time",partTime:"Part-time",clearFilters:"Clear filters",
+ emptyH:"No jobs found for this search",emptyP:"Try a different city or category, or clear the filters to see all jobs.",showAll:"Show All Jobs",
+ fraudH2:'If someone asks for fees, <span class="hl">it is fraud.</span>',
+ fraudSub:"A real company does not take money to give you a job — it pays you a salary. If you see any of these signs, stop right there.",
+ doH:"If you are unsure, do this",
+ cvH2:"Making a CV is not hard",cvP:"A clean one-page CV is enough. Get these three things right and your chances of an interview will go up.",
+ empH2:"Are you a company? Post a job",empP:"List your job here with your own WhatsApp number — candidates will apply directly to you. One condition: candidates must never be charged any fee.",
+ postH:"Post a new job",postHint:"Write everything clearly so the right person applies.",
+ fTitle:"Job title *",fTitlePh:"e.g. Delivery Rider",fCompany:"Company *",fCompanyPh:"Company name",
+ fCity:"City *",fCat:"Category *",fSalary:"Salary (Rs / month) *",
+ fPhone:"Your WhatsApp number — candidates will apply on this number *",
+ invalidPhone:"Please write a correct mobile number, for example 0300-1234567.",
+ fDesc:"Job description",
+ fDescPh:"What the work is, the timings, what is required…",postBtn:"Post Job — No Fees",
+ adminH:"Admin dashboard",adminHint:"View jobs, remove them and count applications. Changes here last for this visit only — refreshing restores the collected list.",
+ stJobs:"Jobs live",stApps:"Applications",stCities:"Cities",
+ footP:"Bina fees, sirf asal nokri — No fees, only real jobs. Respectable work for every Pakistani, without any fraud.",
+ footJobs:"View jobs",footFraud:"Avoid fraud",footAdmin:"Admin",
+ mAbout:"What the work is",mReq:"What is required",applyWa:"Apply on WhatsApp",backJobs:"Back to Jobs",
+ mNote:"Applying is completely free. This button opens the employer's own WhatsApp — the company that listed this job. If anyone asks for fees in the name of this job, do not pay; report it to Rozgar through the website contact in the footer.",
+ perMonth:"per month",viewDetails:"View Details",remove:"Remove",
+ posted:{today:"Today",yesterday:"Yesterday",d2:"2 days ago",d3:"3 days ago",d4:"4 days ago",now:"Just now"},
+ results:function(n){return n+" job"+(n===1?"":"s")+" found"},
+ jobsCount:function(n){return n+" job"+(n===1?"":"s")},
+ noAdmin:"No jobs yet. Post a new job above.",
+ postedOk:function(t){return 'Done! Your "'+t+'" job is live and showing first in the list above.'},
+ defaultDesc:"Contact us on WhatsApp for details.",
+ defaultReq:["Ask on WhatsApp for details.","Applying is completely free — no fees."],
+ waMsg:function(j,sal){return 'Assalam o Alaikum! I want to apply for "'+j.title+'" ('+j.company+', '+j.city+') from the Rozgar website. Salary: '+sal+'. Please share the details.'},
+ navAlerts:"Job Alerts",
+ citiesH2:"Jobs by city",citiesP:"Pick your city and only its jobs will show below. Tap it again to see all cities.",
+ cityJobs:function(c){return c+" Jobs"},
+ allJobs:"All Jobs",savedJobs:"Saved Jobs",save:"Save",saved:"Saved",share:"Share",copyJob:"Copy job",copied:"Job copied — paste it anywhere to share.",
+ emptySavedH:"No saved jobs yet",emptySavedP:"Tap the heart on any job you like and it will wait for you here.",
+ alertsH2:"Get new job alerts",alertsP:"Write your name, WhatsApp number, city and type of work. When a new job matching your work arrives, we will tell you on WhatsApp — <b>completely free, no fees ever.</b>",
+ aName:"Your name *",aNamePh:"Full name",aPhone:"Your WhatsApp number *",aBtn:"Start alerts on WhatsApp",
+ alertNote:"This button opens WhatsApp to the Rozgar team with your request ready — just press send.",
+ alertOk:"Thank you! Your alert request is open in WhatsApp — just press send, and new job alerts will start coming to you.",
+ shareMsg:function(j,sal){return "Job on Rozgar: "+j.title+"\nCompany: "+j.company+"\nCity: "+j.city+"\nSalary: "+sal+"\nEmployer number: "+j.phone+"\nNo fees — applying is free. If anyone asks for a fee, it is fraud."},
+ alertMsg:function(name,phone,city,cat){return "Assalam o Alaikum! I want Rozgar job alerts.\nName: "+name+"\nWhatsApp: "+phone+"\nCity: "+city+"\nWork: "+cat},
+ anyCity:"Any city",anyWork:"Any work",
+ signs:[
+  ["Registration or form fees","“First send 500 or 1,000, then your interview will happen” — this is the most common fraud."],
+  ["Training fees or a security deposit","Asking for money for a uniform, card or training is also a sign of fraud."],
+  ["Money to a personal EasyPaisa / JazzCash","If they ask you to send money to a personal number, the job is gone and so is your money."],
+  ["A confirmed job without an interview","No CV seen, no conversation, and the job is confirmed? A real company meets you first, then hires you."],
+  ["Very high salary, very little work","Promises of lakhs from home are usually a trap. Salary always matches the work."]],
+ doList:[
+  "Do not send any money, no matter how much they insist.",
+  "Search the company name on Google and check its address.",
+  "Always give your interview at the company's office, never at a lonely place.",
+  "Give a copy of your CNIC only at a real office, not to everyone on WhatsApp.",
+  "Report the fraud number to Rozgar through the website contact in the footer — we will remove it from the list."],
+ cvSteps:[
+  ["Your name and number at the top","Write your full name, your city, and the WhatsApp number that always stays on. A wrong number means a lost opportunity."],
+  ["Write your experience clearly","Where you worked, for how long, and what the work was — in three lines. If you have no experience, write your skills: driving, computer, stitching, whatever you can do."],
+  ["One page, clean and honest","Do not lie — it gets caught in the interview. If you add a photo, use a clean one. Never pay anyone to make your CV — this guide is enough."]]
+},
+ur:{
+ strip:"<b>یاد رکھیں:</b> اصل نوکری کے لیے کبھی فیس نہیں ہوتی۔",whatsapp:"واٹس ایپ",
+ tagline:"کوئی فیس نہیں، صرف اصل نوکری",navCats:"شعبے",navJobs:"نوکریاں",navFraud:"فراڈ سے خبردار",navCv:"سی وی گائیڈ",navPost:"نوکری لگائیں",findJobs:"نوکری تلاش کریں",
+ heroH1:'کوئی فیس نہیں۔<br><span class="hl">صرف اصل نوکری۔</span>',
+ heroLead:"پورے پاکستان کی نوکریاں ایک ہی جگہ — <b>نہ رجسٹریشن فیس، نہ ٹریننگ فیس، نہ سیکیورٹی ڈپازٹ۔</b> اپنا کام لکھیں، شہر منتخب کریں، اور سیدھا واٹس ایپ پر اپلائی کریں۔",
+ brandline:"Bina fees, sirf asal nokri — کوئی فیس نہیں، صرف اصل نوکری",
+ stampTop:"ہر نوکری پر",noFees:"کوئی فیس نہیں",stampBottom:"روزگار کا اصول",
+ searchLabel:"آپ کو کس کام کی تلاش ہے؟",searchPh:"مثلاً: ڈرائیور، سیلز، استاد، باورچی…",city:"شہر",allCities:"تمام شہر",
+ popular:"زیادہ تلاش کیا گیا:",
+ catsH2:"کام کی قسم منتخب کریں",catsP:"اپنے شعبے پر ٹیپ کریں، نیچے صرف وہی نوکریاں نظر آئیں گی۔ دوبارہ ٹیپ کرنے سے تمام نوکریاں واپس آ جائیں گی۔",
+ jobsH2:"تازہ نوکریاں",jobsP:"ہر نوکری کے ساتھ تنخواہ، شہر اور کمپنی واضح لکھی ہے۔ اپلائی کرنے کے لیے کوئی پیسہ نہیں دینا۔",
+ demoNote:"یہ نوکریاں 17 دسمبر 2026 کو عوامی اشتہاروں (فیس بک، انسٹاگرام، اخبارات، جاب سائٹس) سے لی گئی ہیں۔ کال کر کے تصدیق ضرور کریں، اور کوئی فیس کبھی نہ دیں۔",
+ updatedToday:"نوکریاں 17 دسمبر 2026 کو جمع کی گئیں",
+ listingsUpdated:function(d){return "✓ 34 اصل نوکریاں "+d+" کو جمع کی گئیں — سب سے نئی سب سے پہلے۔ جانے سے پہلے کال کر کے تصدیق کریں۔"},
+ employerWa:"کمپنی کا واٹس ایپ",employerPhone:"کمپنی کا فون",salaryAsk:"کال پر پوچھیں",lastDate:"اپلائی کی آخری تاریخ",sourcePost:"اصل اشتہار",collectedNote:"یہ نوکری 17 دسمبر 2026 کو ایک عوامی اشتہار سے لی گئی ہے۔ جانے سے پہلے کمپنی سے کام، اوقات اور تنخواہ کی تصدیق کر لیں۔",
+ fresh:function(n){return n===0?"● آج لگی":n===1?"● کل لگی":"● "+n+" دن پہلے لگی"},
+ category:"شعبہ",allCats:"تمام شعبے",minSalary:"کم از کم تنخواہ",anySalary:"کوئی بھی",type:"قسم",
+ bothTypes:"فل ٹائم / پارٹ ٹائم",fullTime:"فل ٹائم",partTime:"پارٹ ٹائم",clearFilters:"فلٹر صاف کریں",
+ emptyH:"اس تلاش میں کوئی نوکری نہیں ملی",emptyP:"شہر یا شعبہ بدل کر دیکھیں، یا فلٹر صاف کر کے تمام نوکریاں دیکھیں۔",showAll:"تمام نوکریاں دکھائیں",
+ fraudH2:'اگر کوئی فیس مانگے، <span class="hl">وہ فراڈ ہے۔</span>',
+ fraudSub:"اصل کمپنی نوکری دینے کے پیسے نہیں لیتی — تنخواہ دیتی ہے۔ نیچے والی نشانیاں نظر آئیں تو وہیں رک جائیں۔",
+ doH:"شک ہو تو یہ کریں",
+ cvH2:"سی وی بنانا مشکل نہیں",cvP:"ایک صاف ستھرا ایک صفحے کا سی وی ہی کافی ہے۔ تین چیزیں درست کر لیں، انٹرویو کے امکانات بڑھ جائیں گے۔",
+ empH2:"کمپنی ہیں؟ نوکری لگائیں",empP:"اپنی نوکری اپنے واٹس ایپ نمبر کے ساتھ یہاں لگائیں — امیدوار سیدھا آپ کو اپلائی کریں گے۔ ایک شرط ہے: امیدوار سے کوئی فیس نہیں لی جائے گی۔",
+ postH:"نئی نوکری لگائیں",postHint:"تمام معلومات صاف لکھیں تاکہ صحیح بندہ اپلائی کرے۔",
+ fTitle:"نوکری کا نام *",fTitlePh:"مثلاً: ڈیلیوری رائیڈر",fCompany:"کمپنی *",fCompanyPh:"کمپنی کا نام",
+ fCity:"شہر *",fCat:"شعبہ *",fSalary:"تنخواہ (روپے / مہینہ) *",
+ fPhone:"آپ کا واٹس ایپ نمبر — امیدوار اسی نمبر پر اپلائی کریں گے *",
+ invalidPhone:"برائے مہربانی درست موبائل نمبر لکھیں، مثلاً 0300-1234567۔",
+ fDesc:"کام کی تفصیل",
+ fDescPh:"کام کیا ہوگا، اوقات کیا ہیں، کیا درکار ہے…",postBtn:"نوکری لگائیں — کوئی فیس نہیں",
+ adminH:"ایڈمن ڈیش بورڈ",adminHint:"نوکریاں دیکھیں، ہٹائیں اور اپلیکیشنز گنیں۔ یہاں کی تبدیلیاں صرف اسی وزٹ تک رہتی ہیں — ریفریش کرنے پر جمع کی گئی فہرست واپس آ جاتی ہے۔",
+ stJobs:"لائیو نوکریاں",stApps:"اپلیکیشنز",stCities:"شہر",
+ footP:"Bina fees, sirf asal nokri — کوئی فیس نہیں، صرف اصل نوکری۔ ہر پاکستانی کے لیے عزت والا روزگار، بغیر کسی فراڈ کے۔",
+ footJobs:"نوکریاں دیکھیں",footFraud:"فراڈ سے بچیں",footAdmin:"ایڈمن",
+ mAbout:"کام کیا ہوگا",mReq:"کیا درکار ہے",applyWa:"واٹس ایپ پر اپلائی کریں",backJobs:"واپس نوکریوں پر",
+ mNote:"اپلائی کرنا بالکل مفت ہے۔ یہ بٹن اسی کمپنی کا واٹس ایپ کھولے گا جس نے یہ نوکری لگائی ہے۔ اگر کوئی اس نوکری کے نام پر فیس مانگے تو پیسے نہ دیں، نیچے فوٹر میں دیے گئے ویب سائٹ رابطے پر ہمیں بتائیں۔",
+ perMonth:"فی مہینہ",viewDetails:"تفصیل دیکھیں",remove:"ہٹائیں",
+ posted:{today:"آج",yesterday:"کل",d2:"2 دن پہلے",d3:"3 دن پہلے",d4:"4 دن پہلے",now:"ابھی ابھی"},
+ results:function(n){return n+" نوکریاں ملیں"},
+ jobsCount:function(n){return n+" نوکریاں"},
+ noAdmin:"کوئی نوکری نہیں ہے۔ اوپر سے نئی نوکری لگائیں۔",
+ postedOk:function(t){return 'مبارک ہو! "'+t+'" والی نوکری لگ گئی ہے اور اوپر فہرست میں سب سے پہلے نظر آ رہی ہے۔'},
+ defaultDesc:"تفصیل کے لیے واٹس ایپ پر رابطہ کریں۔",
+ defaultReq:["تفصیل کے لیے واٹس ایپ پر پوچھ لیں۔","اپلائی کرنا بالکل مفت ہے — کوئی فیس نہیں۔"],
+ waMsg:function(j,sal){return 'السلام علیکم! میں روزگار ویب سائٹ سے "'+j.title+'" ('+j.company+'، '+j.city+') کے لیے اپلائی کرنا چاہتا/چاہتی ہوں۔ تنخواہ: '+sal+'۔ برائے مہربانی تفصیل بتا دیں۔'},
+ navAlerts:"جاب الرٹس",
+ citiesH2:"شہر کے حساب سے نوکریاں",citiesP:"اپنا شہر منتخب کریں، نیچے صرف اسی شہر کی نوکریاں نظر آئیں گی۔ دوبارہ ٹیپ کرنے سے تمام شہر واپس آ جائیں گے۔",
+ cityJobs:function(c){return c+" کی نوکریاں"},
+ allJobs:"تمام نوکریاں",savedJobs:"محفوظ نوکریاں",save:"محفوظ کریں",saved:"محفوظ شدہ",share:"شیئر کریں",copyJob:"نوکری کاپی کریں",copied:"نوکری کاپی ہو گئی — جہاں چاہیں پیسٹ کر کے بھیج دیں۔",
+ emptySavedH:"ابھی کوئی نوکری محفوظ نہیں",emptySavedP:"جو نوکری پسند آئے اس پر دل والے بٹن کو دبائیں، وہ یہاں آپ کا انتظار کرے گی۔",
+ alertsH2:"نئی نوکریوں کی اطلاع پائیں",alertsP:"اپنا نام، واٹس ایپ نمبر، شہر اور کام کی قسم لکھیں۔ جب آپ کے کام کی نئی نوکری آئے گی تو ہم آپ کو واٹس ایپ پر بتائیں گے — <b>بالکل مفت، کوئی فیس کبھی نہیں۔</b>",
+ aName:"آپ کا نام *",aNamePh:"پورا نام",aPhone:"آپ کا واٹس ایپ نمبر *",aBtn:"واٹس ایپ پر الرٹ شروع کریں",
+ alertNote:"یہ بٹن روزگار ٹیم کے واٹس ایپ پر آپ کی درخواست تیار کر کے کھولے گا — بس سینڈ دبا دیں۔",
+ alertOk:"شکریہ! آپ کی درخواست واٹس ایپ میں کھل گئی ہے — بس سینڈ دبا دیں، پھر نئی نوکریوں کی اطلاع آپ کو ملتی رہے گی۔",
+ shareMsg:function(j,sal){return "روزگار پر نوکری: "+j.title+"\nکمپنی: "+j.company+"\nشہر: "+j.city+"\nتنخواہ: "+sal+"\nکمپنی کا نمبر: "+j.phone+"\nکوئی فیس نہیں — اپلائی کرنا مفت ہے۔ اگر کوئی فیس مانگے تو وہ فراڈ ہے۔"},
+ alertMsg:function(name,phone,city,cat){return "السلام علیکم! مجھے روزگار جاب الرٹس چاہئیں۔\nنام: "+name+"\nواٹس ایپ: "+phone+"\nشہر: "+city+"\nکام: "+cat},
+ anyCity:"کوئی بھی شہر",anyWork:"کوئی بھی کام",
+ signs:[
+  ["رجسٹریشن یا فارم فیس","”پہلے 500 یا 1,000 بھیج دو، پھر انٹرویو ہوگا“ — یہ سب سے عام فراڈ ہے۔"],
+  ["ٹریننگ فیس یا سیکیورٹی ڈپازٹ","یونیفارم، کارڈ یا ٹریننگ کے نام پر پیسے مانگنا بھی فراڈ کی نشانی ہے۔"],
+  ["ایزی پیسہ / جاز کیش پر پیسے","ذاتی نمبر پر پیسے بھیجنے کو کہے تو سمجھ لیں کام بھی گیا، پیسہ بھی گیا۔"],
+  ["بغیر انٹرویو پکی نوکری","نہ سی وی دیکھا، نہ بات کی، اور نوکری پکی؟ اصل کمپنی پہلے ملتی ہے، پھر رکھتی ہے۔"],
+  ["بہت زیادہ تنخواہ، بہت کم کام","گھر بیٹھے لاکھوں کا وعدہ اکثر جال ہوتا ہے۔ تنخواہ ہمیشہ کام کے حساب سے ہوتی ہے۔"]],
+ doList:[
+  "پیسے بالکل نہ بھیجیں، چاہے وہ کتنا ہی زور دے۔",
+  "کمپنی کا نام گوگل پر تلاش کریں، پتہ چیک کریں۔",
+  "انٹرویو ہمیشہ کمپنی کے دفتر میں دیں، سنسان جگہ پر نہیں۔",
+  "شناختی کارڈ کی کاپی صرف اصل دفتر میں دیں، واٹس ایپ پر ہر کسی کو نہیں۔",
+  "فراڈ والا نمبر نیچے فوٹر میں دیے گئے ویب سائٹ رابطے پر ہمیں بتائیں — ہم فہرست سے ہٹا دیں گے۔"],
+ cvSteps:[
+  ["نام اور نمبر سب سے اوپر","پورا نام، شہر اور وہ واٹس ایپ نمبر لکھیں جو ہمیشہ آن رہتا ہو۔ غلط نمبر یعنی گیا موقع۔"],
+  ["کام کا تجربہ صاف لکھیں","کہاں کام کیا، کتنی دیر، اور کیا کام تھا — تین سطروں میں۔ تجربہ نہ ہو تو ہنر لکھیں: ڈرائیونگ، کمپیوٹر، سلائی، جو آتا ہے۔"],
+  ["ایک صفحہ، صاف اور سچ","جھوٹ نہ لکھیں، انٹرویو میں پکڑا جاتا ہے۔ تصویر لگانی ہے تو صاف والی لگائیں۔ سی وی کسی سے بنوانا ہو تو فیس نہ دیں — یہ گائیڈ ہی کافی ہے۔"]]
+}};
+function t(k){return T[LANG][k]}
+
+var CITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad"];
+var CATS=[
+ {key:"Driver",en:"Driver",ur:"ڈرائیور",subEn:"Car, rickshaw, delivery and truck drivers",subUr:"کار، رکشہ، ڈیلیوری اور ٹرک ڈرائیور",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.4M4 16l5.6-2.4M20 16l-5.6-2.4"/></svg>'},
+ {key:"Sales",en:"Sales",ur:"سیلز",subEn:"Shop, showroom and field sales",subUr:"دکان، شوروم اور فیلڈ سیلز",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>'},
+ {key:"Office",en:"Office",ur:"دفتر",subEn:"Clerk, receptionist, data entry, accounts",subUr:"کلرک، ریسپشنسٹ، ڈیٹا انٹری، اکاؤنٹس",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 13h16"/></svg>'},
+ {key:"Healthcare",en:"Healthcare",ur:"صحت",subEn:"Doctor, pharmacist, nurse, dispenser",subUr:"ڈاکٹر، فارماسسٹ، نرس، ڈسپنسر",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M12 8v6M9 11h6"/></svg>'},
+ {key:"Factory",en:"Factory",ur:"فیکٹری",subEn:"Machine operator, packing, helper, QC",subUr:"مشین آپریٹر، پیکنگ، ہیلپر، کوالٹی چیک",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V10l6 4v-4l6 4V6h6v15z"/></svg>'},
+ {key:"IT",en:"IT",ur:"آئی ٹی",subEn:"Computer operator, support, designer",subUr:"کمپیوٹر آپریٹر، سپورٹ، ڈیزائنر",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg>'},
+ {key:"Teaching",en:"Teaching",ur:"تدریس",subEn:"School teacher, tutor, Quran teacher",subUr:"اسکول استاد، ٹیوٹر، قرآن استاد",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>'},
+ {key:"Domestic",en:"Household Work",ur:"گھر کا کام",subEn:"Cook, cleaning, childcare, guard",subUr:"باورچی، صفائی، بچوں کی دیکھ بھال، گارڈ",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7M6 9v11h12V9M10 20v-5h4v5"/></svg>'}
+];
+function catName(key){var c=CATS.filter(function(x){return x.key===key})[0];return c?c[LANG]:key}
+var jobs=[
+ {id:1,title:"Driver",company:"IMCO Technologist",city:"Karachi",cat:"Driver",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0313-2336443",date:"2026-12-05",source:"https://www.instagram.com/p/DgjwdWUBxvb/"},
+ {id:2,title:"Order Booker / Salesman",company:"Reputed FMCG Company",city:"Karachi",cat:"Sales",salaryMin:0,salaryLabel:"Package + commission + petrol",salaryUr:"پیکیج + کمیشن + پیٹرول",contact:"WhatsApp",phone:"0335-8171879",date:"2026-12-06"},
+ {id:3,title:"Sales Executive (Chat Sales, Night Shift)",company:"HR Blend, North Nazimabad",city:"Karachi",cat:"Sales",salaryMin:25000,salaryLabel:"Rs 25,000–100,000",contact:"WhatsApp",phone:"0336-2107794",date:"2026-12-16"},
+ {id:4,title:"Sales Team (Male/Female)",company:"Reputed FMCG Company",city:"Karachi",cat:"Sales",salaryMin:0,salaryLabel:"Attractive package",salaryUr:"پرکشش پیکیج",contact:"WhatsApp",phone:"0321-3856054",date:"2026-12-13"},
+ {id:5,title:"Salesman",company:"Cloth Shop, Tariq Road",city:"Karachi",cat:"Sales",salaryMin:45000,salaryLabel:"Rs 45,000–50,000",contact:"WhatsApp",phone:"0328-3380502",date:"2026-12-13"},
+ {id:6,title:"Salesman (cleaning/chemical products)",company:"Chemical Company",city:"Karachi",cat:"Sales",salaryMin:0,salaryLabel:"Commission + daily fuel",salaryUr:"کمیشن + روزانہ پیٹرول",contact:"WhatsApp",phone:"0300-2572998",date:"2026-12-13"},
+ {id:7,title:"Salesman/Salesgirl + Lab Assistant",company:"Perfume Outlet, Millennium Mall",city:"Karachi",cat:"Sales",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0336-2576445",date:"2026-12-13"},
+ {id:8,title:"Sales Representative (Male/Female)",company:"3D Marketing",city:"Karachi",cat:"Sales",salaryMin:0,salaryLabel:"Salary + commission",salaryUr:"تنخواہ + کمیشن",contact:"Phone",phone:"0337-8523556",date:"2026-12-13"},
+ {id:9,title:"Order Booker / Salesman",company:"Pharma Distributor, Landhi/Korangi",city:"Karachi",cat:"Sales",salaryMin:0,salaryLabel:null,contact:"Phone",phone:"0333-3159753",date:"2026-12-13"},
+ {id:10,title:"Sales Boy (motorcycle + licence)",company:"Reputed Company",city:"Karachi",cat:"Sales",salaryMin:40000,salaryLabel:"Rs 40,000–50,000 + fuel",salaryUr:"Rs 40,000–50,000 + پیٹرول",contact:"Phone",phone:"0300-8299907",date:"2026-12-13"},
+ {id:11,title:"Sales Executive (graduates)",company:"Private Company",city:"Karachi",cat:"Sales",salaryMin:0,salaryLabel:null,contact:"Phone",phone:"0324-2513000",date:"2026-12-13"},
+ {id:12,title:"Male Office Staff",company:"Private Office",city:"Karachi",cat:"Office",salaryMin:0,salaryLabel:null,contact:"Phone",phone:"0336-3585077",date:"2026-12-13"},
+ {id:13,title:"Teachers (Montessori, Math, Physics, English, Computer)",company:"Kent City School, Korangi",city:"Karachi",cat:"Teaching",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0311-2639387",date:"2026-12-06"},
+ {id:14,title:"Teachers / Admission Officer / Student Counselor",company:"International School Chain, Bahria Town",city:"Karachi",cat:"Teaching",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0333-4901769",date:"2026-12-06"},
+ {id:15,title:"Driver (LTV licence)",company:"Rent A Car, PECHS",city:"Karachi",cat:"Driver",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0313-2074005",date:"2026-12-13"},
+ {id:16,title:"Rickshaw Driver / Female Franchise Staff",company:"Yango Franchise Partner",city:"Karachi",cat:"Driver",salaryMin:0,salaryLabel:null,contact:"Phone",phone:"0325-2838892",date:"2026-12-13"},
+ {id:17,title:"House Maid / Female Domestic Helper",company:"Private Household, Gulshan-e-Iqbal",city:"Karachi",cat:"Domestic",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0300-3565431",date:"2026-12-13"},
+ {id:18,title:"Female Domestic Helper / Cook",company:"Private Households, Johar/DHA",city:"Karachi",cat:"Domestic",salaryMin:0,salaryLabel:null,contact:"Phone",phone:"0335-9232380",date:"2026-12-13"},
+ {id:19,title:"Cook (Pakistani + Chinese)",company:"Private Household",city:"Karachi",cat:"Domestic",salaryMin:0,salaryLabel:null,contact:"Phone",phone:"0321-2963522",date:"2026-12-13"},
+ {id:20,title:"House Driver (residential)",company:"Private Household",city:"Karachi",cat:"Driver",salaryMin:0,salaryLabel:null,contact:"Phone",phone:"0300-8271979",date:"2026-12-13"},
+ {id:21,title:"IT Executive",company:"Grow International Consulting Pvt Ltd",city:"Karachi",cat:"IT",salaryMin:35000,salaryLabel:"Rs 35,000–50,000",contact:"WhatsApp",phone:"0317-1173506",date:"2026-12-04"},
+ {id:22,title:"Medical Officer (Male)",company:"Banuri Welfare Foundation, Federal B Area",city:"Karachi",cat:"Healthcare",salaryMin:0,salaryLabel:"Market competitive",salaryUr:"مارکیٹ کے مطابق",contact:"WhatsApp",phone:"0312-3905984",date:"2026-12-05"},
+ {id:23,title:"Office Rider & Office Boy",company:"SM Builders, Malir Cantt",city:"Karachi",cat:"Office",salaryMin:0,salaryLabel:"Market competitive",salaryUr:"مارکیٹ کے مطابق",contact:"WhatsApp",phone:"0315-3002146",date:"2026-12-07"},
+ {id:24,title:"R&D Executive",company:"SAMA Engineering",city:"Karachi",cat:"Office",salaryMin:40000,salaryLabel:"Rs 40,000–50,000",contact:"WhatsApp",phone:"0333-0304776",date:"2026-12-08"},
+ {id:25,title:"Fabric Sales Executive",company:"M.I Fabrics",city:"Karachi",cat:"Sales",salaryMin:45000,salaryLabel:"Rs 45,000–55,100",contact:"WhatsApp",phone:"0332-2418046",date:"2026-12-02"},
+ {id:26,title:"Mid-Level Graphic Designer",company:"Meclay (Pvt.) Ltd., Korangi Industrial Area",city:"Karachi",cat:"IT",salaryMin:60000,salaryLabel:"Rs 60,000–100,000",contact:"WhatsApp",phone:"0332-2806071",date:"2026-12-08"},
+ {id:27,title:"Factory Worker",company:"KM Food Industries, Sundar Industrial Estate",city:"Lahore",cat:"Factory",salaryMin:0,salaryLabel:"Free food + accommodation",salaryUr:"مفت کھانا + رہائش",contact:"Phone",phone:"0322-9901200",date:"2026-12-13"},
+ {id:28,title:"Site Supervisor / Site Surveyor",company:"Civoool Steel (Pvt.) Ltd.",city:"Lahore",cat:"Factory",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0312-4857060",date:"2026-12-06"},
+ {id:29,title:"O Level Faculty",company:"KIPS Education System, Johar Town",city:"Lahore",cat:"Teaching",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0346-0031522",date:"2026-12-17",deadline:true},
+ {id:30,title:"Female Content Creator & Receptionist",company:"Apna Humsafar, DHA Phase 1",city:"Lahore",cat:"Office",salaryMin:30000,salaryLabel:"Rs 30,000–65,000",contact:"WhatsApp",phone:"0322-7107199",date:"2026-12-13"},
+ {id:31,title:"Machine Operator (Blow Molding)",company:"INJ Plastic Industries",city:"Lahore",cat:"Factory",salaryMin:40000,salaryLabel:"Rs 40,000–50,000",contact:"WhatsApp",phone:"0315-2009492",date:"2026-12-09"},
+ {id:32,title:"Production Operator / Warehouse Keeper / Driver / Labour",company:"Litang–Eleven Technologies, M-3 Industrial Zone",city:"Faisalabad",cat:"Factory",salaryMin:0,salaryLabel:null,contact:"WhatsApp",phone:"0313-9999718",date:"2026-12-07"},
+ {id:33,title:"Sales Officer (Order Booker)",company:"Sabroso",city:"Rawalpindi",cat:"Sales",salaryMin:60000,salaryLabel:"Rs 60,000–70,000 + bike/fuel/bonus",salaryUr:"Rs 60,000–70,000 + بائیک/پیٹرول/بونس",contact:"WhatsApp",phone:"0311-5428572",date:"2026-12-01"},
+ {id:34,title:"Male Math Teacher",company:"Noor Beacon Tutors Academy, Ghouri Town",city:"Islamabad",cat:"Teaching",salaryMin:25000,salaryLabel:"Rs 25,000",contact:"WhatsApp",phone:"0306-2819050",date:"2026-12-01"}
+];
+var applications=0, nextId=35, openId=null;
+var savedJobs={};
+var state={q:"",city:"",cat:"",salary:0,type:"",savedOnly:false};
+var CITY_UR={Karachi:"کراچی",Lahore:"لاہور",Islamabad:"اسلام آباد",Rawalpindi:"راولپنڈی",Faisalabad:"فیصل آباد"};
+function cityLabel(c){return LANG==="ur"?(CITY_UR[c]||c):c}
+var ICON_HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5s-7.2-4.7-9.3-8.8C1.2 8.6 3 5.2 6.3 5.2c1.9 0 3.2 1 4 2.2h3.4c.8-1.2 2.1-2.2 4-2.2 3.3 0 5.1 3.4 3.6 6.5-2.1 4.1-9.3 8.8-9.3 8.8z"/></svg>';
+var ICON_SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg>';
+var ICON_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+function $(id){return document.getElementById(id)}
+function fmt(n){return "Rs "+Number(n).toLocaleString("en-PK")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function jobDesc(j){
+  if(typeof j.desc==="string"&&j.desc)return j.desc;
+  if(j.desc)return j.desc[LANG]||j.desc.en;
+  return LANG==="ur"
+    ? j.company+" ("+j.city+") میں "+j.title+" کی نوکری۔ "+t("collectedNote")
+    : j.title+" at "+j.company+", "+j.city+". "+t("collectedNote");
+}
+function jobReq(j){
+  if(Array.isArray(j.req))return j.req;
+  if(j.req)return j.req[LANG]||j.req.en;
+  return LANG==="ur"
+    ? ["کمپنی سے کال/واٹس ایپ پر کام، اوقات اور تنخواہ کی تصدیق کریں۔","اپلائی کرنا بالکل مفت ہے — اگر کوئی فیس مانگے تو وہ فراڈ ہے، پیسے نہ دیں۔"]
+    : ["Confirm the duties, timings and salary with the employer on call/WhatsApp.","Applying is completely free — if anyone asks for a fee, it is fraud; do not pay."];
+}
+function typeLabel(ty){return ty==="Part-time"?t("partTime"):t("fullTime")}
+function waNumber(phone){var d=String(phone||"").replace(/\D/g,"");if(d.charAt(0)==="0")d="92"+d.slice(1);return d}
+function salaryText(j){return j.salaryLabel?(LANG==="ur"&&j.salaryUr?j.salaryUr:j.salaryLabel):t("salaryAsk")}
+function waLink(j){return "https://wa.me/"+waNumber(j.phone)+"?text="+encodeURIComponent(t("waMsg")(j,salaryText(j)))}
+function shareText(j){return t("shareMsg")(j,salaryText(j))}
+function shareLink(j){return "https://wa.me/?text="+encodeURIComponent(shareText(j))}
+var toastTimer=null;
+function showToast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2600)}
+function copyJob(j){
+  var text=shareText(j);
+  function done(){showToast(t("copied"))}
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}
+  else fallback();
+}
+function saveBtnHtml(j){var on=!!savedJobs[j.id];return '<button type="button" class="icon-btn save-btn" data-save="'+j.id+'" aria-pressed="'+on+'" aria-label="'+esc(on?t("saved"):t("save"))+'">'+ICON_HEART+'<span>'+esc(on?t("saved"):t("save"))+"</span></button>"}
+function toggleSave(id){if(savedJobs[id])delete savedJobs[id];else savedJobs[id]=true;render()}
+function jobDate(j){var p=String(j.date||"").split("-");return new Date(+p[0],(+p[1]||1)-1,+p[2]||1)}
+function daysAgo(j){var now=new Date();now.setHours(0,0,0,0);return Math.max(0,Math.round((now-jobDate(j))/86400000))}
+function dateLabel(j){return jobDate(j).toLocaleDateString(LANG==="ur"?"ur-PK":"en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function collectedLabel(){return new Date(2026,11,17).toLocaleDateString(LANG==="ur"?"ur-PK":"en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function contactLabel(j){return j.contact==="Phone"?t("employerPhone"):t("employerWa")}
+
+function fillOptions(){
+  function cities(el,keepFirst){
+    var val=el.value, first=keepFirst?'<option value="">'+esc(t("allCities"))+"</option>":"";
+    el.innerHTML=first+CITIES.map(function(c){return '<option value="'+esc(c)+'">'+esc(cityLabel(c))+"</option>"}).join("");
+    el.value=val||(keepFirst?"":CITIES[0]);
+  }
+  function cats(el,keepFirst){
+    var val=el.value, first=keepFirst?'<option value="">'+esc(t("allCats"))+"</option>":"";
+    el.innerHTML=first+CATS.map(function(c){return '<option value="'+esc(c.key)+'">'+esc(c[LANG])+"</option>"}).join("");
+    el.value=val||(keepFirst?"":CATS[0].key);
+  }
+  cities($("qCity"),true);cities($("fCity"),true);cities($("pCity"),false);cities($("aCity"),true);
+  cats($("fCat"),true);cats($("pCat"),false);cats($("aCat"),true);
+}
+function applyStatic(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){el.textContent=t(el.dataset.i18n)});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"),function(el){el.innerHTML=t(el.dataset.i18nHtml)});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){el.placeholder=t(el.dataset.i18nPh)});
+  $("signsList").innerHTML=t("signs").map(function(s){
+    return '<li><span class="x">✕</span><div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div></li>'}).join("");
+  $("doList").innerHTML=t("doList").map(function(s){return "<li>"+s+"</li>"}).join("");
+  $("cvGrid").innerHTML=t("cvSteps").map(function(s,i){
+    return '<div class="cv-step"><div class="n">'+(i+1)+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>'}).join("");
+  $("stripUpdated").textContent="✓ "+t("updatedToday");
+  $("updatedLine").textContent=t("listingsUpdated")(collectedLabel());
+  document.title=LANG==="ur"?"روزگار — کوئی فیس نہیں، صرف اصل نوکری":"Rozgar — No fees, only real jobs";
+  $("mClose").setAttribute("aria-label",LANG==="ur"?"بند کریں":"Close");
+}
+function renderCats(){
+  $("catList").innerHTML=CATS.map(function(c,i){
+    var n=jobs.filter(function(j){return j.cat===c.key}).length;
+    return '<button type="button" class="cat" data-cat="'+esc(c.key)+'" aria-pressed="'+(state.cat===c.key)+'">'
+      +'<span class="num">'+(i+1<10?"0":"")+(i+1)+'</span><span class="ic">'+c.icon+'</span>'
+      +'<span class="name">'+esc(c[LANG])+'<small>'+esc(LANG==="ur"?c.subUr:c.subEn)+'</small></span>'
+      +'<span class="count">'+esc(t("jobsCount")(n))+'</span><span class="arr">→</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".cat"),function(b){
+    b.addEventListener("click",function(){
+      state.cat=(state.cat===b.dataset.cat)?"":b.dataset.cat;
+      $("fCat").value=state.cat; render();
+      document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+function renderCities(){
+  $("cityGrid").innerHTML=CITIES.map(function(c){
+    var n=jobs.filter(function(j){return j.city===c}).length;
+    return '<button type="button" class="city-btn" data-city="'+esc(c)+'" aria-pressed="'+(state.city===c)+'">'
+      +'<span class="cname">'+esc(t("cityJobs")(cityLabel(c)))+'</span>'
+      +'<span class="ccount">'+esc(t("jobsCount")(n))+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-city]"),function(b){
+    b.addEventListener("click",function(){
+      state.city=(state.city===b.dataset.city)?"":b.dataset.city;
+      $("fCity").value=state.city;$("qCity").value=state.city;render();
+      document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+function filtered(){
+  return jobs.slice().sort(function(a,b){return jobDate(b)-jobDate(a)||b.id-a.id}).filter(function(j){
+    var hay=(j.title+" "+j.company+" "+j.city+" "+j.cat+" "+catName(j.cat)+" "+CATS.filter(function(c){return c.key===j.cat}).map(function(c){return c.en+" "+c.ur}).join(" ")).toLowerCase();
+    return (!state.q||hay.indexOf(state.q.toLowerCase())>-1)
+      &&(!state.city||j.city===state.city)
+      &&(!state.cat||j.cat===state.cat)
+      &&(!state.type||(j.type||"Full-time")===state.type)
+      &&(!state.savedOnly||savedJobs[j.id])
+      &&(j.salaryMin||0)>=state.salary;
+  });
+}
+function renderJobs(){
+  var list=filtered();
+  $("savedCount").textContent=Object.keys(savedJobs).length;
+  $("viewAll").setAttribute("aria-pressed",!state.savedOnly);
+  $("viewSaved").setAttribute("aria-pressed",state.savedOnly);
+  $("resultLine").textContent=t("results")(list.length)
+    +(state.savedOnly?" — "+t("savedJobs"):"")+(state.cat?" — "+catName(state.cat):"")+(state.city?" — "+cityLabel(state.city):"")+(state.q?' — "'+state.q+'"':"");
+  $("emptyState").hidden=list.length>0;
+  $("emptyH").textContent=state.savedOnly?t("emptySavedH"):t("emptyH");
+  $("emptyP").textContent=state.savedOnly?t("emptySavedP"):t("emptyP");
+  $("jobList").innerHTML=list.map(function(j){
+    return '<article class="job"><div class="job-top"><div><h3>'+esc(j.title)+'</h3><div class="co">'+esc(j.company)+'</div></div>'+saveBtnHtml(j)+'</div>'
+      +'<div class="meta"><span class="tag fee">'+esc(t("noFees"))+'</span><span class="tag">'+esc(cityLabel(j.city))+'</span>'
+      +'<span class="tag">'+esc(catName(j.cat))+'</span>'
+      +(j.deadline?'<span class="tag fresh">'+esc(t("lastDate"))+': '+esc(dateLabel(j))+'</span>'
+                   :'<span class="tag fresh">'+esc(t("fresh")(daysAgo(j)))+'</span><span class="tag">'+esc(dateLabel(j))+'</span>')+'</div>'
+      +'<p class="contact">'+esc(contactLabel(j))+': <a href="'+waLink(j)+'" target="_blank" rel="noopener" dir="ltr">'+esc(j.phone)+'</a></p>'
+      +'<div class="salary"><div><div class="amt'+(j.salaryLabel?(j.salaryLabel.length>18?" long":""):" ask")+'">'+esc(salaryText(j))+'</div>'+(j.salaryLabel&&j.salaryMin?'<div class="per">'+esc(t("perMonth"))+'</div>':"")+'</div>'
+      +'<div class="actions"><a class="btn green small apply-link" href="'+waLink(j)+'" target="_blank" rel="noopener">'+esc(t("applyWa"))+'</a>'
+      +'<button type="button" class="btn ghost small" data-view="'+j.id+'">'+esc(t("viewDetails"))+'</button>'
+      +'<a class="icon-btn" href="'+shareLink(j)+'" target="_blank" rel="noopener" aria-label="'+esc(t("share"))+'">'+ICON_SHARE+'<span>'+esc(t("share"))+'</span></a>'
+      +'<button type="button" class="icon-btn" data-copy="'+j.id+'">'+ICON_COPY+'<span>'+esc(t("copyJob"))+'</span></button>'
+      +'</div></div></article>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(b){
+    b.addEventListener("click",function(){openJob(Number(b.dataset.view))});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-save]"),function(b){
+    b.addEventListener("click",function(){toggleSave(Number(b.dataset.save))});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){
+    b.addEventListener("click",function(){
+      var j=jobs.filter(function(x){return x.id===Number(b.dataset.copy)})[0]; if(j)copyJob(j);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".apply-link"),function(a){
+    a.addEventListener("click",function(){applications++;renderAdmin()});
+  });
+}
+function renderAdmin(){
+  $("stJobs").textContent=jobs.length;
+  $("stApps").textContent=applications;
+  $("stCities").textContent=CITIES.filter(function(c){return jobs.some(function(j){return j.city===c})}).length;
+  $("adminList").innerHTML=jobs.map(function(j){
+    return '<li><div><div class="t">'+esc(j.title)+'</div><div class="s">'+esc(j.company)+' · '+esc(j.city)+' · '+esc(salaryText(j))+' · <span dir="ltr">'+esc(j.phone||"")+'</span></div></div>'
+      +'<button type="button" class="del" data-del="'+j.id+'">'+esc(t("remove"))+'</button></li>';
+  }).join("")||'<li><div class="s">'+esc(t("noAdmin"))+'</div></li>';
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){
+    b.addEventListener("click",function(){
+      jobs=jobs.filter(function(j){return j.id!==Number(b.dataset.del)}); render();
+    });
+  });
+}
+function render(){renderCats();renderCities();renderJobs();renderAdmin();if(openId!==null)fillModal(openId)}
+
+function fillModal(id){
+  var j=jobs.filter(function(x){return x.id===id})[0]; if(!j)return;
+  $("mTitle").textContent=j.title;
+  $("mCo").textContent=j.company+" — "+cityLabel(j.city);
+  $("mMeta").innerHTML='<span class="tag">'+esc(salaryText(j))+(j.salaryLabel&&j.salaryMin?' / '+esc(t("perMonth")):"")+'</span><span class="tag">'+esc(catName(j.cat))+'</span>'+(j.deadline?'<span class="tag fresh">'+esc(t("lastDate"))+': '+esc(dateLabel(j))+'</span>':'<span class="tag fresh">'+esc(t("fresh")(daysAgo(j)))+'</span><span class="tag">'+esc(dateLabel(j))+'</span>');
+  $("mContact").innerHTML=esc(contactLabel(j))+': <a href="'+waLink(j)+'" target="_blank" rel="noopener" dir="ltr">'+esc(j.phone)+'</a>'+(j.source?' · <a href="'+esc(j.source)+'" target="_blank" rel="noopener">'+esc(t("sourcePost"))+'</a>':"");
+  $("mDesc").textContent=jobDesc(j);
+  $("mReq").innerHTML=jobReq(j).map(function(r){return "<li>"+esc(r)+"</li>"}).join("");
+  $("mApply").href=waLink(j);
+  var on=!!savedJobs[j.id];
+  $("mSave").setAttribute("aria-pressed",on);
+  $("mSave").innerHTML=ICON_HEART+"<span>"+esc(on?t("saved"):t("save"))+"</span>";
+  $("mShare").href=shareLink(j);
+  $("mShare").innerHTML=ICON_SHARE+"<span>"+esc(t("share"))+"</span>";
+  $("mCopy").innerHTML=ICON_COPY+"<span>"+esc(t("copyJob"))+"</span>";
+}
+function openJob(id){
+  if(!jobs.some(function(x){return x.id===id}))return;
+  openId=id; fillModal(id);
+  $("overlay").classList.add("open");
+  $("mClose").focus();
+}
+function closeJob(){openId=null;$("overlay").classList.remove("open")}
+$("mClose").addEventListener("click",closeJob);
+$("mBack").addEventListener("click",closeJob);
+$("overlay").addEventListener("click",function(e){if(e.target===this)closeJob()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeJob()});
+$("mApply").addEventListener("click",function(){applications++;renderAdmin()});
+$("mSave").addEventListener("click",function(){if(openId!==null)toggleSave(openId)});
+$("mCopy").addEventListener("click",function(){var j=jobs.filter(function(x){return x.id===openId})[0];if(j)copyJob(j)});
+$("viewAll").addEventListener("click",function(){state.savedOnly=false;render()});
+$("viewSaved").addEventListener("click",function(){state.savedOnly=true;render()});
+
+function setLang(l){
+  LANG=l;
+  document.documentElement.lang=l==="ur"?"ur":"en";
+  document.documentElement.dir=l==="ur"?"rtl":"ltr";
+  $("langEn").setAttribute("aria-pressed",l==="en");
+  $("langUr").setAttribute("aria-pressed",l==="ur");
+  applyStatic(); fillOptions(); render();
+}
+$("langEn").addEventListener("click",function(){setLang("en")});
+$("langUr").addEventListener("click",function(){setLang("ur")});
+
+$("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  state.q=$("q").value.trim(); state.city=$("qCity").value; $("fCity").value=state.city;
+  render(); document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-quick]"),function(b){
+  b.addEventListener("click",function(){
+    state.q=b.dataset.quick; $("q").value=state.q; render();
+    document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+  });
+});
+$("fCity").addEventListener("change",function(){state.city=this.value;$("qCity").value=this.value;render()});
+$("fCat").addEventListener("change",function(){state.cat=this.value;render()});
+$("fSalary").addEventListener("change",function(){state.salary=Number(this.value);render()});
+$("fType").addEventListener("change",function(){state.type=this.value;render()});
+function resetAll(){
+  state={q:"",city:"",cat:"",salary:0,type:"",savedOnly:false};
+  $("q").value="";$("qCity").value="";$("fCity").value="";$("fCat").value="";$("fSalary").value="0";$("fType").value="";
+  render();
+}
+$("resetBtn").addEventListener("click",resetAll);
+$("emptyReset").addEventListener("click",resetAll);
+
+$("alertForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var digits=$("aPhone").value.replace(/\D/g,"");
+  if(digits.length===12&&digits.indexOf("92")===0)digits="0"+digits.slice(2);
+  var n=$("alertNotice");
+  if(!/^03\d{9}$/.test(digits)){
+    n.textContent=t("invalidPhone");n.classList.add("show","error");$("aPhone").focus();return;
+  }
+  var phone=digits.slice(0,4)+"-"+digits.slice(4);
+  var city=$("aCity").value?cityLabel($("aCity").value):t("anyCity");
+  var cat=$("aCat").value?catName($("aCat").value):t("anyWork");
+  var msg=t("alertMsg")($("aName").value.trim(),phone,city,cat);
+  window.open("https://wa.me/923092089582?text="+encodeURIComponent(msg),"_blank","noopener");
+  n.textContent=t("alertOk");n.classList.remove("error");n.classList.add("show");
+});
+$("postForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var digits=$("pPhone").value.replace(/\D/g,"");
+  if(digits.length===12&&digits.indexOf("92")===0)digits="0"+digits.slice(2);
+  if(!/^03\d{9}$/.test(digits)){
+    var bad=$("postNotice");bad.textContent=t("invalidPhone");
+    bad.classList.add("show","error");$("pPhone").focus();return;
+  }
+  var sal=Number($("pSalary").value), now=new Date();
+  var iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  var j={id:nextId++,title:$("pTitle").value.trim(),company:$("pCompany").value.trim(),
+    city:$("pCity").value,cat:$("pCat").value,salaryMin:sal,salaryLabel:fmt(sal),
+    type:$("pType").value,date:iso,contact:"WhatsApp",phone:digits.slice(0,4)+"-"+digits.slice(4),
+    desc:$("pDesc").value.trim()||t("defaultDesc"),
+    req:t("defaultReq")};
+  jobs.unshift(j); resetAll();
+  var n=$("postNotice");
+  n.textContent=t("postedOk")(j.title);
+  n.classList.remove("error"); n.classList.add("show"); this.reset();
+  document.getElementById("jobs").scrollIntoView({behavior:"smooth"});
+});
+setLang("en");
+</script>
+</body>
+</html>
